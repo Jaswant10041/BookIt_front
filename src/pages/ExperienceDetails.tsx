@@ -23,7 +23,7 @@ export default function ExperienceDetails() {
       .finally(() => setLoading(false));
   }, [id]);
 
-  if (loading) return <Loading />;
+  if (loading) return <Loading type="details" />;
   if (error) return <div className="p-6 text-red-600">{error}</div>;
   if (!data) return null;
 

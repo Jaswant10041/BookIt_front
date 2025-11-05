@@ -1,5 +1,5 @@
 interface ShimmerProps {
-  type?: 'card' | 'details' | 'checkout';
+  type?: 'card' | 'details' | 'checkout' | 'result';
 }
 
 export default function Loading({ type = 'card' }: ShimmerProps) {
@@ -158,48 +158,73 @@ export default function Loading({ type = 'card' }: ShimmerProps) {
     );
   }
 
+  if (type === 'result') {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4 py-8">
+        <div className="max-w-md w-full p-4 sm:p-6 lg:p-8">
+          <div className="text-center space-y-4">
+            <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gray-200 rounded-full mx-auto animate-pulse relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_1.6s_infinite]" />
+            </div>
+            <div className="h-6 bg-gray-200 rounded w-3/4 mx-auto animate-pulse relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_1.6s_infinite]" />
+            </div>
+            <div className="h-4 bg-gray-200 rounded w-1/2 mx-auto animate-pulse relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_1.6s_infinite]" />
+            </div>
+            <div className="h-10 bg-gray-200 rounded w-32 mx-auto animate-pulse relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_1.6s_infinite]" />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-4 sm:py-6 lg:py-8">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
         {[...Array(8)].map((_, i) => (
-          <div key={i} className="bg-white rounded-lg sm:rounded-xl border border-gray-200 overflow-hidden h-[350px] sm:h-[400px]">
-            {/* Image shimmer */}
-            <div className="h-44 sm:h-52 bg-gray-200 animate-pulse relative overflow-hidden">
+          <div key={i} className="group flex flex-col bg-white rounded-lg sm:rounded-xl shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden h-full">
+            {/* Image shimmer with consistent aspect ratio */}
+            <div className="relative w-full pt-[75%] bg-gray-200 overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_2.2s_infinite]" />
             </div>
 
-            <div className="p-3 sm:p-4 lg:p-5 space-y-3 sm:space-y-4">
-              {/* Title and location */}
-              <div className="flex justify-between items-start gap-2 sm:gap-3">
-                <div className="h-4 sm:h-5 bg-gray-200 rounded w-3/5 animate-pulse relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_2.2s_infinite]" />
+            <div className="flex flex-col flex-1 p-4 sm:p-5">
+              <div className="flex-1 min-h-0 flex flex-col">
+                {/* Title and location */}
+                <div className="flex justify-between items-start gap-3 mb-3">
+                  <div className="h-5 bg-gray-200 rounded w-3/5 animate-pulse relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_2.2s_infinite]" />
+                  </div>
+                  <div className="h-5 bg-gray-200 rounded w-1/4 animate-pulse relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_2.2s_infinite]" />
+                  </div>
                 </div>
-                <div className="h-4 sm:h-5 bg-gray-200 rounded w-1/4 animate-pulse relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_2.2s_infinite]" />
-                </div>
-              </div>
 
-              {/* Description */}
-              <div className="space-y-1.5">
-                <div className="h-3 sm:h-4 bg-gray-200 rounded w-full animate-pulse relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_2.2s_infinite]" />
-                </div>
-                <div className="h-3 sm:h-4 bg-gray-200 rounded w-4/5 animate-pulse relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_2.2s_infinite]" />
+                {/* Description */}
+                <div className="space-y-2 mb-4">
+                  <div className="h-4 bg-gray-200 rounded w-full animate-pulse relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_2.2s_infinite]" />
+                  </div>
+                  <div className="h-4 bg-gray-200 rounded w-4/5 animate-pulse relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_2.2s_infinite]" />
+                  </div>
                 </div>
               </div>
 
               {/* Price and button */}
-              <div className="flex justify-between items-center pt-2 sm:pt-3 mt-auto">
-                <div className="space-y-1">
-                  <div className="h-3 bg-gray-200 rounded w-8 animate-pulse relative overflow-hidden">
+              <div className="flex items-center justify-between border-t border-gray-100 pt-4">
+                <div className="flex items-baseline gap-1">
+                  <div className="h-4 bg-gray-200 rounded w-8 animate-pulse relative overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_2.2s_infinite]" />
                   </div>
-                  <div className="h-5 bg-gray-200 rounded w-16 animate-pulse relative overflow-hidden">
+                  <div className="h-6 bg-gray-200 rounded w-16 animate-pulse relative overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_2.2s_infinite]" />
                   </div>
                 </div>
-                <div className="h-8 sm:h-9 bg-gray-200 rounded-lg w-24 sm:w-28 animate-pulse relative overflow-hidden">
+                <div className="h-9 bg-gray-200 rounded-lg w-28 animate-pulse relative overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[shimmer_2.2s_infinite]" />
                 </div>
               </div>

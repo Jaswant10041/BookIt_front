@@ -41,7 +41,8 @@ export default function Checkout() {
       .finally(() => setLoading(false));
   }, [expId]);
 
-  if (loading) return <Loading />;
+  if (loading) return <Loading type="checkout" />;
+  if (submitting) return <Loading type="result" />;
   if (!experience) return <div className="p-6">Missing experience</div>;
 
   const quantity = Number(searchParams.get('quantity')) || 1;
